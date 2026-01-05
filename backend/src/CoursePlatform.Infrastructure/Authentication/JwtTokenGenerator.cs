@@ -7,10 +7,6 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CoursePlatform.Infrastructure.Authentication
 {
-    /// <summary>
-    /// Generates JWT Tokens for authenticated users.
-    /// Uses configuration settings (Secret Key, Issuer, Audience) from appsettings.json.
-    /// </summary>
     public class JwtTokenGenerator : IJwtTokenGenerator
     {
         private readonly IConfiguration _configuration;

@@ -7,8 +7,7 @@ const api = axios.create({
   },
 });
 
-// Request Interceptor: Automatically attaches the JWT token to every request.
-// Retrieves token from localStorage.
+// Add a request interceptor to add the auth token
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
@@ -20,8 +19,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Global Error Handling.
-// Redirects to login page if a 401 Unauthorized response is received.
+// Add a response interceptor to handle auth errors
 api.interceptors.response.use(
   (response) => response,
   (error) => {

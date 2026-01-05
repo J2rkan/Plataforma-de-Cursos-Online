@@ -4,10 +4,6 @@ using Microsoft.AspNetCore.Identity;
 
 namespace CoursePlatform.Infrastructure.Authentication
 {
-    /// <summary>
-    /// Service dealing with User Authentication (Login / Register).
-    /// Bridges the application logic with ASP.NET Core Identity and JWT generation.
-    /// </summary>
     public class AuthService : IAuthService
     {
         private readonly UserManager<IdentityUser> _userManager;

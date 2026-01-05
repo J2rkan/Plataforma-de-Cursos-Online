@@ -129,9 +129,8 @@ namespace CoursePlatform.Infrastructure.Services
 
             if (lesson.Order == newOrder) return true;
 
-            // Usage Strategy: Get all lessons, remove the current one, insert it at the new index, 
-            // and then re-assign sequential order numbers.
-            // This prevents gaps or duplicates and ensures clean ordering (1, 2, 3...).
+            // Strategy: Get all lessons, remove this one, insert at new index, re-assign orders.
+            // This is safer than swapping to prevent gaps or duplicates.
             
             var lessons = await _context.Lessons
                 .Where(l => l.CourseId == lesson.CourseId && l.Id != id) // Exclude current

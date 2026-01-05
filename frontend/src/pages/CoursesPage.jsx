@@ -4,7 +4,6 @@ import { Plus, Search, Edit, Trash, Eye, Globe, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export default function CoursesPage() {
-    // State management for courses list and filters
     const [courses, setCourses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [query, setQuery] = useState('');
@@ -16,7 +15,6 @@ export default function CoursesPage() {
     const fetchCourses = async () => {
         setLoading(true);
         try {
-            // API Call: Searches courses with dynamic query parameters.
             const response = await api.get('/courses/search', {
                 params: {
                     q: query,
@@ -50,7 +48,8 @@ export default function CoursesPage() {
             await api.delete(`/courses/${id}`);
             fetchCourses();
         } catch (error) {
-            alert('Failed to delete course');
+            console.error(error);
+            alert(`Failed to delete course: ${error.response?.data?.message || error.message}`);
         }
     };
 

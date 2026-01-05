@@ -17,8 +17,7 @@ namespace CoursePlatform.API.Controllers
             _lessonService = lessonService;
         }
 
-        // GET: api/lessons/course/{courseId}
-        // Returns all lessons for a specific course
+        [HttpGet("course/{courseId}")]
         public async Task<ActionResult<IEnumerable<LessonDto>>> GetByCourse(Guid courseId)
         {
             var lessons = await _lessonService.GetByCourseIdAsync(courseId);

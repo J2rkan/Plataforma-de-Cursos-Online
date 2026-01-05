@@ -13,14 +13,12 @@ namespace CoursePlatform.API.Controllers
     {
         private readonly ICourseService _courseService;
 
-        // Constructor Injection for CourseService
         public CoursesController(ICourseService courseService)
         {
             _courseService = courseService;
         }
 
-        // GET: api/courses/search?q=term&status=Published&page=1
-        // Searches for courses with filtering and pagination
+        [HttpGet("search")]
         public async Task<ActionResult<PagedResult<CourseDto>>> Search([FromQuery] string? q, [FromQuery] CourseStatus? status, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             var request = new CourseSearchRequest

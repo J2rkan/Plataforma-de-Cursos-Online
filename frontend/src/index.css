@@ -10,11 +10,11 @@
   --success: #10b981;
   --danger: #ef4444;
   --warning: #f59e0b;
-  
+
   --glass-bg: rgba(30, 41, 59, 0.7);
   --glass-border: rgba(255, 255, 255, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  
+
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
@@ -30,12 +30,16 @@ body {
   box-sizing: border-box;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   margin: 0;
   font-weight: 600;
 }
 
-input, button, select {
+input,
+button,
+select {
   font-family: inherit;
   outline: none;
 }
@@ -50,6 +54,10 @@ input, button, select {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+.btn svg {
+  pointer-events: none;
 }
 
 .btn-primary {

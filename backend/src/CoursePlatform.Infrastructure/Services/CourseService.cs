@@ -137,7 +137,7 @@ namespace CoursePlatform.Infrastructure.Services
 
             if (course == null) return false;
 
-            // Business Rule: A course can only be published if it has at least one active (non-deleted) lesson.
+            // Business Rule: A course can only be published if it has at least one active lesson
             if (!course.Lessons.Any(l => !l.IsDeleted))
             {
                 throw new InvalidOperationException("Cannot publish a course without lessons.");

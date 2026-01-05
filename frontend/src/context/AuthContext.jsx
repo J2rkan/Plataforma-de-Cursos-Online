@@ -8,9 +8,7 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Initialization Logic:
-        // Checks for an existing token in localStorage when the app starts.
-        // If found, restores the user session.
+        // Check for stored token and user on mount
         const token = localStorage.getItem('token');
         const storedUser = localStorage.getItem('user');
 

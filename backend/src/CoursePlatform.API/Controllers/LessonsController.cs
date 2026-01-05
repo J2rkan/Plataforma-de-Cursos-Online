@@ -8,9 +8,6 @@ namespace CoursePlatform.API.Controllers
     [ApiController]
     [Route("api/lessons")]
     [Authorize]
-    [ApiController]
-    [Route("api/lessons")]
-    [Authorize]
     public class LessonsController : ControllerBase
     {
         private readonly ILessonService _lessonService;

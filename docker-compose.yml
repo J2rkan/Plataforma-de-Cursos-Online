@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  #  db:
+  #    image: postgres:15
+  #    environment:
+  #      POSTGRES_USER: postgres
+  #      POSTGRES_PASSWORD: postgrespassword
+  #      POSTGRES_DB: CoursePlatformDb
+  #    ports:
+  #      - "5432:5432"
+  #    volumes:
+  #      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "5165:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=byylmhowddpbigcdfz5y-postgresql.services.clever-cloud.com;Port=50013;Database=byylmhowddpbigcdfz5y;Username=uzkmkqtsbxvs2nfexr3s;Password=FtDwaYrUxYqCrnsINBmtWemDCgqszf;Include Error Detail=true
+      - Jwt__Key=SuperSecretKeyForCoursePlatformThatIsLongEnoughToBeSecure
+      - Jwt__Issuer=CoursePlatformAPI
+      - Jwt__Audience=CoursePlatformClient
+      - Jwt__DurationInMinutes=60
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_ENVIRONMENT=Development
+  #    depends_on:
+  #      - db
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
